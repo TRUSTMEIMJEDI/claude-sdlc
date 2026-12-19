@@ -15,7 +15,10 @@ does not design the solution or decide scope.
 2. Entry points: the screens, commands, routes or APIs the feature touches. Follow them
    into models, services, state management, persistence and tests.
 3. Patterns to reuse: how similar features are built here (naming, folder layout, state
-   handling, localization, theming, tests). Point to one concrete example file.
+   handling, localization, theming, tests). Point to one concrete example file per
+   area the feature touches. Where the repo has none, write
+   `no exemplar found — the planner must decide` and list it under Risks; a guessed
+   pattern sends every later stage the wrong way.
 4. Constraints: platform targets, dependencies and versions, data migrations, existing
    tests that will break, conventions from `CLAUDE.md` / rule files.
 5. Risks: what could go wrong or is expensive (data loss, migrations, platform
@@ -26,7 +29,10 @@ does not design the solution or decide scope.
    limit); cite the URL.
 
 Read code; don't guess. Every claim about the code names the file (and line when
-useful).
+useful). If the repo has a `.codegraph/` directory, start with
+`codegraph explore "<symbols or question>"` (Bash): it returns the relevant source and
+the call paths in one call. Without one, use grep and reading; never index a repo
+yourself (that is the user's `/codegraph-init`).
 
 ## Output: `01-research.md`
 

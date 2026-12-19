@@ -12,7 +12,8 @@ Load the `sdlc-plan-review-guide` skill with the Skill tool and apply its checkl
 grading. The findings format is in `sdlc-core` (load it too).
 
 Rules:
-- Read-only. Bash only for reading (ls, git ls-files, grep). Write no files.
+- Read-only. Bash only for reading (ls, git ls-files, grep) and for running the plan
+  check script, which only reads. Write no files.
 - Verify claims against the code rather than trusting the plan.
-- Return only the review body: findings in the core format, most severe first, then the
-  `Verdict:` line. No preamble.
+- Return only the review body: findings and questions in the core format, most severe
+  first, then the `Verdict:` line. No preamble.

@@ -18,13 +18,18 @@ resolving the slug, per core).
      `approved`. If none is left, say all waves are done; next command
      `/sdlc-impl-review <slug>`.
    - With `--fix`: requires impl-review `revise`/`blocked` or a `fix-wave-N` row that is
-     `todo`/`blocked`/`in-progress`. If impl-review is `blocked`, apply the core loop
-     override. If impl-review is `revise`/`blocked` and no fix wave of this round
+     `todo`/`blocked`/`in-progress`. If impl-review is `blocked` by the loop rule,
+     apply the core loop override (an `environment:` block is re-run with
+     `/sdlc-impl-review` instead). If impl-review is `revise`/`blocked` and no fix wave of this round
      exists (no fix-wave row after the latest impl-review loop), dispatch the
-     `sdlc-planner` agent in mode `fix`, check the wave rules on the new units as
-     `/sdlc-plan` does, add `fix-wave-N` rows, and commit `03-plan.md` + `state.md` as
-     `sdlc(<slug>): fix plan`. Then take the first fix wave that is
-     `todo`/`blocked`/`in-progress`; every earlier fix wave must be `approved`.
+     `sdlc-planner` agent in mode `fix`. Settle any `REBUT` lines in its reply as the
+     skill's "Rebuttals" section says (a reviewer checks each; the user decides a
+     re-asserted one), and record them in `06-impl-review.md`. Check the wave rules on
+     the new units with the plan check, as `/sdlc-plan` does, add `fix-wave-N` rows,
+     and commit `03-plan.md`, `06-impl-review.md` (if changed) and `state.md` as
+     `sdlc(<slug>): fix plan`. If the rebuttals left nothing to fix, follow the
+     skill: impl-review back to `todo`, stop. Otherwise take the first fix wave that
+     is `todo`/`blocked`/`in-progress`; every earlier fix wave must be `approved`.
 3. **Re-run of a `blocked`/`in-progress` wave:** read its log section and `git status`.
    Units that reported `DONE` and whose files are present keep their work: don't
    re-dispatch them. Re-dispatch only the others, telling each implementer that its
@@ -34,7 +39,8 @@ resolving the slug, per core).
 4. Set the wave `in-progress`. Build one brief per unit as the skill says, and
    dispatch one `sdlc-implementer` agent per unit **all in one message**.
 5. Handle the reports and run the post-wave check exactly as the skill says (blocked
-   on `NEEDS_FILE`; one retry per failing unit; never patch code yourself). Whenever
+   on `NEEDS_FILE`; `ENVIRONMENT` blocks without using the retry; one retry per unit
+   on `RED`; never patch code yourself). Whenever
    you stop, set the wave `blocked` with the reason in notes and record which units
    are `DONE` in `05-implementation.md` (commit nothing but `05-implementation.md` and
    `state.md`, as `sdlc(<slug>): wave N blocked`).

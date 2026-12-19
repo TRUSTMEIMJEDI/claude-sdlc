@@ -16,6 +16,9 @@ Argument: `$ARGUMENTS` (optional feature slug).
 4. If the tester added or changed tests, commit those files as
    `sdlc(<slug>): test coverage`.
 5. Read the report's `Verdict:` line (missing → `revise`).
+   - `environment` → test `blocked` with notes `environment: <what>`; commit
+     `state.md` (and the report, if written) as `sdlc(<slug>): test blocked`; stop.
+     Nothing else changes: no loop is counted.
    - `pass` → test `awaiting-approval`.
    - `revise` → test `revise`, and set impl-review to `revise` (loops + 1, loop rule
      applies exactly as in core: loops already 2 → `blocked`, stop) with notes `from test report`, so the next step
@@ -26,4 +29,5 @@ Argument: `$ARGUMENTS` (optional feature slug).
    `sdlc(<slug>): test`.
 7. Report: verdict, the AC matrix, manual checks for the user to do, and the next
    command (`/sdlc-approve <slug>` — after doing the manual checks — or
-   `/sdlc-implement <slug> --fix`).
+   `/sdlc-implement <slug> --fix`). On `revise` with every test passing (only AC gaps
+   left), also name `/sdlc-approve <slug> --accept <reason>`.

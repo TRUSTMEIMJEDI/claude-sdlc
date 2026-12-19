@@ -14,7 +14,9 @@ Argument: `$ARGUMENTS` (optional feature slug).
 3. Write the returned review to `docs/sdlc/<slug>/04-plan-review.md` under a header
    `# Plan review: <title>` with `Date:` and `Loop: <n>` (loops + 1). On later loops,
    append a new `## Loop <n>` section instead of overwriting.
-4. Read the `Verdict:` line (missing → treat as `revise` and note it).
+4. Put any `[question]` entries to the user as core "Questions in a review" says and
+   write the answers into the file. Then read the `Verdict:` line (missing → treat as
+   `revise` and note it; a question that became blocking → `revise`).
    - `pass` → plan-review `awaiting-approval`. Add rows `wave-1` … `wave-N` (status
      `todo`) to `state.md` after plan-review, from the plan's waves table, replacing
      any existing uncommitted (`todo`/`stale`) wave rows. If an earlier wave was
@@ -23,5 +25,6 @@ Argument: `$ARGUMENTS` (optional feature slug).
    - `revise` → apply the loop rule: if loops is already 2, set `blocked` and stop with
      a summary of the open findings. Otherwise loops + 1 and status `revise`.
 5. Commit `04-plan-review.md` and `state.md` as `sdlc(<slug>): plan review`.
-6. Report: verdict, count by severity, the blocking/major titles, and the next command
-   (`/sdlc-approve <slug>` on pass, `/sdlc-plan <slug>` on revise).
+6. Report: verdict, count by severity, the blocking titles, and the next command
+   (`/sdlc-approve <slug>` on pass, `/sdlc-plan <slug>` on revise; when the loop rule
+   blocked it, also `/sdlc-approve <slug> --accept <reason>`).

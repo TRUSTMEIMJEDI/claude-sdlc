@@ -1,6 +1,7 @@
 {
   "name": "sdlc",
-  "version": "1.0.0",
+  "version": "1.1.0",
+  "types": "./types/index.d.ts",
   "description": "Gated SDLC workflow for Claude Code: research, frame, plan, plan review, parallel implementation waves, implementation review and test, with per-feature state in docs/sdlc/<slug>/.",
   "author": { "name": "TRUSTMEIMJEDI" },
   "repository": "https://github.com/TRUSTMEIMJEDI/claude-sdlc",

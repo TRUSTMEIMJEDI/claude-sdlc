@@ -35,7 +35,7 @@ EOF
 commit_all() { git -c core.autocrlf=false add -A >/dev/null 2>&1 && git commit -qm "$1"; }
 run() { # run <n> <prompt>
   claude -p "$2" --plugin-dir "$PLUGIN_DIR" --permission-mode acceptEdits \
-    --allowedTools "Bash(git:*)" "Bash(ls:*)" "Bash(cat:*)" "Read" "Glob" "Grep" "Skill" "Edit" "Write" \
+    --allowedTools "Bash(git:*)" "Bash(ls:*)" "Bash(cat:*)" "Bash(node:*)" "Read" "Glob" "Grep" "Skill" "Edit" "Write" \
     > "$LOG/case-$1.txt" 2>&1
 }
 check() { # check <n> <description> <condition...>

@@ -100,6 +100,11 @@ criteria it serves (AC-n), tests to write first, done-definition.
 Wave rules: a unit goes in the earliest wave after all its dependencies; units in the
 same wave must have disjoint owned files; shared files (e.g. a router, l10n file) get
 their own unit or are assigned to exactly one unit. Every AC maps to ≥1 unit.
+A plan names one strategy (`single`, `contract-first`, `layer`, `vertical-slice`);
+most features are a single unit, and a wave holds at most 3 units. The mechanical
+rules are checked by `scripts/check-plan.mjs` (Node, no dependencies) wherever the
+plan is written, reviewed or extended with fix units; without `node` they are checked
+by hand.
 
 ### Gates (user approval required before the next stage runs)
 
@@ -131,11 +136,38 @@ commit when the stage completes; wave commits include the updated
 ### Reviews
 
 Reviewer agents get only file paths (frame, plan, diff range), never the conversation.
-Findings are `blocking` / `major` / `minor`, each with location and reason. Verdict:
-`pass` (no blocking/major), `revise`. On `revise`, the command routes back
+Findings are `blocking` / `non-blocking`, each with location and reason; a doubt the
+files cannot settle is a `question`, answered by the user and then either blocking or
+gone. Two levels, because the only decision a severity drives is whether the stage
+stops. Verdict: `pass` (no blocking), `revise`. On `revise`, the command routes back
 (plan-review → `/sdlc-plan` revision; impl-review → fix units via `/sdlc-implement --fix`).
 After two revise loops on the same stage, stop and ask the user. One loop = one
 review followed by one revision/fix round.
+
+**Ways out of a stuck review.** Another round (the loop override), a re-plan, or
+**accept**: `/sdlc-approve <slug> --accept <reason>` takes the open findings as they
+are, records the reason in the review file and approves the stage. It is typed by the
+user, so the rule that only `/sdlc-approve` passes a gate still holds. A failing plan
+check, build or test suite is never accepted.
+
+**Rebuttal.** In a fix round the planner may rebut a blocking finding once instead of
+writing a unit for it. A fresh reviewer, given only the finding and the justification,
+withdraws or re-asserts it. A re-asserted finding does not loop: the user decides
+between fix and drop. Withdrawn and dropped findings are listed as settled and the
+next impl-review is told not to raise them again — the one thing a reviewer is told
+about earlier loops.
+
+**Checks.** `analyze` and `test` runs write their full output to log files outside the
+repo and get one verdict: `GREEN`, `RED` (the code is wrong) or `ENVIRONMENT` (the run
+could not judge the code). `ENVIRONMENT` blocks the stage without using up a retry or
+a loop. Impl-review runs the checks once before dispatching the reviewer: on `RED` no
+reviewer is dispatched, on `GREEN` the reviewer reads the logs instead of running the
+suite again.
+
+**Code rules.** `sdlc-code-guide` holds the rules implementers write to and the
+reviewer checks: reuse before writing, no dead or obsolete code, and comments that
+resolve from the repository alone (no `WU-`/`AC-` ids in code — `docs/sdlc/` may not
+survive the merge).
 
 **Impl-review timing and fixes** (builder call): impl-review runs once, after all waves,
 over the diff from the branch point. `--fix` appends fix units `WU-F1, WU-F2…` to
@@ -179,6 +211,23 @@ writing-plans flows.
 - Exact wording of skills/agents/commands and templates, within the rules above.
 - Agent tool lists (reviewers read-only; implementer/tester full), model defaults (inherit).
 - `/sdlc-status` output format.
+
+## Status row
+
+A hooks module (`hooks/register.tsx`) draws one row above the prompt: the stage and
+status of the feature on the checked-out branch, and the next command as a button that
+fills the prompt box without running it. It reads `state.md` at session start and after
+every turn. `hooks/next-command.ts` is the core skill's "Next command" rule in code;
+the skill stays the rule, and a change there changes that file and its tests.
+
+## Tooling
+
+Scripts are plain Node `.mjs`: no dependencies, no build step, tests with `node --test`.
+`scripts/` runs in the user's repo (the plan check); `tools/` is for working on the
+plugin (`validate.mjs`, `smoke.sh`) and for measuring a feature locally (`tokens.mjs`
+per agent from the session transcripts, `gates.mjs` from the branch's commit times).
+Nothing is sent anywhere. The workflow is tracker-agnostic: no issue-tracker
+integration is built in.
 
 ## Validation
 

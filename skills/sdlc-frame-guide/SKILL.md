@@ -14,7 +14,14 @@ planning. The frame is the contract that plan, reviews and tests check against.
 - Ask one question at a time, in the user's terms, most consequential first. Say what
   the answer changes. When a question has nameable options, give them with a
   recommendation. Don't ask what research or the code already answers.
+- Number the questions and show what is left, so the user can see the end:
+  `Q3 · 4 more queued — <question>`. Recount after every answer; an answer can open
+  questions (`+2 opened by that answer.`) or close them (`−1 no longer needed.`). With
+  none left, write `last known question` instead of the count.
+- End each question with your recommended answer, worded so that "yes" accepts it.
 - When the user says "you decide", decide and record it under Decisions as your call.
+- If the user asks to wrap up early, stop asking: list the open questions with the
+  default you would take for each, and draft with those once they confirm.
 - Stop asking when every open question is answered or decided; then draft.
 
 ## Acceptance criteria

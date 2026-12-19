@@ -8,7 +8,8 @@ You implement exactly one work unit in an SDLC workflow. Other agents are workin
 other units in the same working tree at the same time.
 
 Load the `sdlc-implement-guide` skill with the Skill tool and follow the "Implementer
-contract" section to the letter. You may follow test-driven-development discipline,
+contract" section to the letter. Load `sdlc-code-guide` too and write to its
+Implementer and Comments rules. You may follow test-driven-development discipline,
 but do not start any brainstorming, planning or plan-execution workflow, and do not
 dispatch other agents.
 

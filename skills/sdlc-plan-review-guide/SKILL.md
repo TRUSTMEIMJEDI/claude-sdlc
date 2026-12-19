@@ -16,9 +16,13 @@ build the wrong thing — not to restyle the plan.
    that doesn't test it is a finding.
 2. **Scope.** Nothing outside the frame's scope boundaries or goals; nothing listed as a
    non-goal.
-3. **Wave rules** (from the plan skill, `sdlc-plan-guide`): recompute each wave's owned files
-   and report any overlap; dependencies point only to earlier waves; no cycles; shared
-   files owned once per wave.
+3. **Wave rules** (from the plan skill, `sdlc-plan-guide`). Run the plan check and
+   report every `FAIL` line as a blocking finding:
+   `node "${CLAUDE_PLUGIN_ROOT}/scripts/check-plan.mjs" docs/sdlc/<slug>`
+   (if `${CLAUDE_PLUGIN_ROOT}` does not resolve: `scripts/check-plan.mjs` in the
+   plugin's root; without `node`, recompute each wave's owned files by hand). The
+   script cannot see a shared file hidden behind two different paths, or a dependency
+   the plan forgot to declare: look for those yourself.
 4. **Files are real.** Every `modify` file exists; every `create` file doesn't; paths
    follow the repo's layout and conventions.
 5. **Interfaces.** Where one unit consumes what another produces, names and types match
@@ -28,17 +32,21 @@ build the wrong thing — not to restyle the plan.
    fail before the change. "Add tests" without content is a finding.
 7. **Self-sufficiency.** Could an agent that sees only this unit block and its ACs do the
    work without guessing a decision that matters? Name the missing decision.
-8. **Size.** Units too big for one agent, or trivially small ones that should be folded.
+8. **Size and split.** Units too big for one agent, or trivially small ones that
+   should be folded. The named strategy fits the change: units invented where no
+   parallel work exists, or a seam that two units build against without a unit in an
+   earlier wave defining it, are findings.
 9. **Risks from research** that no unit addresses (migrations, platform differences,
    data loss).
 
 ## Grading
 
-- `blocking`: implementers would collide, build something wrong, or be unable to
-  finish (file overlap in a wave, missing AC, wrong dependency, non-existent file).
-- `major`: likely rework or a weak spot in correctness (untestable unit, missing error
-  state, mismatched interface).
-- `minor`: clarity or polish.
+- `blocking`: implementers would collide, build something wrong, be unable to finish,
+  or produce work that is likely to be redone (file overlap in a wave, missing AC,
+  wrong dependency, non-existent file, untestable unit, missing error state,
+  mismatched interface).
+- `non-blocking`: clarity or polish.
 
-Use the findings format and `Verdict:` line from `sdlc-core`. Don't pad: no findings is a
-valid result. Don't rewrite the plan.
+Use the findings format, its rules and the `Verdict:` line from `sdlc-core`. A decision
+only the user can make, which the frame and research leave open, is a `[question]`.
+Don't pad: no findings is a valid result. Don't rewrite the plan.
