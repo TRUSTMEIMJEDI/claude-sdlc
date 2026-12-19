@@ -1,0 +1,9 @@
+{
+  "name": "sdlc",
+  "version": "1.0.0",
+  "description": "Gated SDLC workflow for Claude Code: research, frame, plan, plan review, parallel implementation waves, implementation review and test, with per-feature state in docs/sdlc/<slug>/.",
+  "author": { "name": "TRUSTMEIMJEDI" },
+  "repository": "https://github.com/TRUSTMEIMJEDI/claude-sdlc",
+  "license": "MIT",
+  "keywords": ["sdlc", "workflow", "planning", "code-review", "subagents"]
+}

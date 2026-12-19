@@ -1,0 +1,11 @@
+{
+  "name": "claude-sdlc",
+  "owner": { "name": "TRUSTMEIMJEDI" },
+  "plugins": [
+    {
+      "name": "sdlc",
+      "source": "./",
+      "description": "Gated SDLC workflow: research → frame → plan → review → parallel implementation waves → review → test."
+    }
+  ]
+}
